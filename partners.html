@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partners — EURD</title>
+<link rel="icon" href="eurd-logo.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="green">34 fintech partners</span>
+    <span class="cyan">SEPA · SWIFT · Cards</span>
+    <span class="gold">DEX · CEX · On-ramp · Audit</span>
+  </div>
+</div>
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="red">All links are official</span>
+    <span class="green">No placeholders</span>
+    <span class="cyan">Audit in progress</span>
+  </div>
+</div>
+
+<header>
+  <div class="logo"><img src="eurd-logo.png" alt="EURD"> EURD · Euro Digital</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="token.html">Token</a>
+    <a href="eco.html">Eco</a>
+    <a href="eco-projects.html">Projects</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="treasury.html">Treasury</a>
+    <a href="methodology.html">Methodology</a>
+    <a href="rwa.html">RWA</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Partners & Integrations</h1>
+  <p style="max-width:860px;">EURD is accessible through 34 fintech partners: exchanges, DEX aggregators, on-ramps, banks, card networks, and audit providers. All links go to official sites.</p>
+
+  <div class="stats">
+    <div class="stat"><span class="num" id="p-count">0</span><span class="label">Partners</span></div>
+    <div class="stat"><span class="num" id="p-types" style="color:var(--neon-cyan)">0</span><span class="label">Categories</span></div>
+    <div class="stat"><span class="num" style="color:var(--neon-green)">34</span><span class="label">Official links</span></div>
+  </div>
+
+  <div class="filters">
+    <select id="filter-type">
+      <option value="">All categories</option>
+      <option>Exchange</option>
+      <option>DEX</option>
+      <option>Fiat on-ramp</option>
+      <option>Bank transfer</option>
+      <option>Card payments</option>
+      <option>Audit</option>
+      <option>Infrastructure</option>
+    </select>
+    <input id="filter-search" type="search" placeholder="Search partner...">
+  </div>
+
+  <div class="detail-block cyan" style="overflow-x:auto;">
+    <table id="partners-table">
+      <thead><tr><th>Partner</th><th>Type</th><th>Link</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2>Categories</h2>
+  <div class="detail-block gold">
+    <ul style="margin-left:20px;">
+      <li><strong>Exchanges (CEX)</strong> — Binance, OKX, Coinbase, Kraken, Bybit, KuCoin, Gate.io, MEXC, Bitget.</li>
+      <li><strong>DEX & aggregators</strong> — PancakeSwap, Uniswap, 1inch, Matcha, ParaSwap.</li>
+      <li><strong>Fiat on-ramps</strong> — MoonPay, Transak, Ramp Network, Mercuryo, Banxa, Simplex, Swipelux, Guardarian, Alchemy Pay, Wyre, Stripe Crypto.</li>
+      <li><strong>Bank transfers</strong> — SEPA (EU), SWIFT (global).</li>
+      <li><strong>Cards & wallets</strong> — Visa, Mastercard, Apple Pay, Google Pay, Revolut, N26, Wise, PayPal, Adyen, Checkout.com, Klarna, Square.</li>
+      <li><strong>Stablecoins</strong> — Circle (USDC), Tether (USDT).</li>
+      <li><strong>Audit & security</strong> — CertiK, Hacken, Quantstamp, PeckShield, SlowMist, OpenZeppelin, Fireblocks, Elliptic, Chainalysis, TRM Labs.</li>
+      <li><strong>Infrastructure</strong> — Alchemy, Infura, QuickNode, The Graph, Tenderly, BscScan, DexTools, DexScreener, GeckoTerminal, CoinGecko, CoinMarketCap, CoinLedger.</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <p>Contact: <a href="mailto:ecologyoilgaz@gmail.com">ecologyoilgaz@gmail.com</a> ·
+    <a href="token.html">Token</a> ·
+    <a href="marketplace.html">Marketplace</a> ·
+    <a href="treasury.html">Treasury (BSC)</a> ·
+    <a href="methodology.html">Methodology</a>
+  </p>
+  <p style="margin-top:8px;">EURD contract: <code>0xacea0e847f8b01992e5b7b2e9b8d1e41c34c0610</code> · BSC · Audit in progress</p>
+</footer>
+
+<script>
+let ALL = [];
+function renderTable(list) {
+  document.querySelector('#partners-table tbody').innerHTML = list.map(p => `
+    <tr>
+      <td><strong>${p.name}</strong></td>
+      <td>${p.type}</td>
+      <td><a href="${p.url}" target="_blank" rel="noopener">Visit →</a></td>
+    </tr>
+  `).join('');
+}
+function updateStats() {
+  document.getElementById('p-count').textContent = ALL.length;
+  document.getElementById('p-types').textContent = new Set(ALL.map(p => p.type)).size;
+}
+function applyFilters() {
+  const t = document.getElementById('filter-type').value;
+  const q = document.getElementById('filter-search').value.toLowerCase();
+  const list = ALL.filter(p => {
+    if (t && !p.type.toLowerCase().includes(t.toLowerCase())) return false;
+    if (q && !(`${p.name} ${p.type}`).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  renderTable(list);
+}
+(async function () {
+  try {
+    const res = await fetch('partners.json');
+    const data = await res.json();
+    ALL = data.partners || [];
+    renderTable(ALL);
+    updateStats();
+    document.getElementById('filter-type').addEventListener('input', applyFilters);
+    document.getElementById('filter-search').addEventListener('input', applyFilters);
+  } catch (e) { console.error(e); }
+})();
+</script>
+</body>
+</html>
