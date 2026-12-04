@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketplace — EURD</title>
+<link rel="icon" href="eurd-logo.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="gold">100+ marketplace items</span>
+    <span class="green">Eco-bonds mandatory</span>
+    <span class="cyan">Carbon credits · Certificates · Fintech</span>
+  </div>
+</div>
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="red">Eco-bonds fund real projects</span>
+    <span class="gold">SEPA · SWIFT · Cards</span>
+    <span class="green">On-chain receipts</span>
+  </div>
+</div>
+
+<header>
+  <div class="logo"><img src="eurd-logo.png" alt="EURD"> EURD · Euro Digital</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="token.html">Token</a>
+    <a href="eco.html">Eco</a>
+    <a href="eco-projects.html">Projects</a>
+    <a href="marketplace.html" class="active">Marketplace</a>
+    <a href="treasury.html">Treasury</a>
+    <a href="methodology.html">Methodology</a>
+    <a href="rwa.html">RWA</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Marketplace</h1>
+  <p style="max-width:860px;">Eco-bonds, carbon credits, certificates, services, merch, and fintech partners. All prices in EURD.</p>
+
+  <div class="stats">
+    <div class="stat"><span class="num" id="mp-count">0</span><span class="label">Items</span></div>
+    <div class="stat"><span class="num" id="mp-bonds" style="color:var(--neon-gold)">0</span><span class="label">Eco-bonds</span></div>
+    <div class="stat"><span class="num" id="mp-partners" style="color:var(--neon-green)">0</span><span class="label">Partners</span></div>
+  </div>
+
+  <div class="filters">
+    <select id="filter-cat">
+      <option value="">All categories</option>
+      <option>Eco Bonds</option>
+      <option>Carbon Credits</option>
+      <option>Certificates</option>
+      <option>Services</option>
+      <option>Merch</option>
+      <option>Fintech</option>
+    </select>
+    <input id="filter-search" type="search" placeholder="Search item...">
+  </div>
+
+  <section id="mp-items" class="grid"></section>
+  <div id="mp-pagination" class="pagination"></div>
+</main>
+
+<footer>
+  <p>Contact: <a href="mailto:ecologyoilgaz@gmail.com">ecologyoilgaz@gmail.com</a> ·
+    <a href="token.html">Token</a> ·
+    <a href="marketplace.html">Marketplace</a> ·
+    <a href="treasury.html">Treasury (BSC)</a> ·
+    <a href="methodology.html">Methodology</a>
+  </p>
+  <p style="margin-top:8px;">EURD contract: <code>0xacea0e847f8b01992e5b7b2e9b8d1e41c34c0610</code> · BSC</p>
+</footer>
+
+<script>
+let ALL = [];
+let FILTERED = [];
+let PAGE = 1;
+const PER = 12;
+
+function renderStats() {
+  document.getElementById('mp-count').textContent = ALL.length;
+  document.getElementById('mp-bonds').textContent = ALL.filter(i => i.category === 'Eco Bonds').length;
+  document.getElementById('mp-partners').textContent = ALL.filter(i => i.category === 'Fintech').length;
+}
+
+function cardClass(cat) {
+  if (cat === 'Eco Bonds') return 'gold';
+  if (cat === 'Carbon Credits') return 'green';
+  return '';
+}
+
+function renderPage() {
+  const start = (PAGE - 1) * PER;
+  const page = FILTERED.slice(start, start + PER);
+  document.getElementById('mp-items').innerHTML = page.map(it => {
+    const price = it.price_eurd > 0 ? `${it.price_eurd} EURD` : '—';
+    const extra = it.yield_pct ? `<div class="card-meta">Yield: <strong style="color:var(--neon-green)">${it.yield_pct}%</strong> · ${it.term_months} mo</div>` : '';
+    return `
+      <div class="card ${cardClass(it.category)}">
+        <div class="card-title">${it.title}</div>
+        <div class="card-meta" style="color:var(--neon-cyan);text-transform:uppercase;font-size:11px;letter-spacing:1px;">${it.category}</div>
+        ${extra}
+        <div class="card-loss" style="color:var(--neon-gold)">${price}</div>
+        <a href="${it.link}" class="btn-secondary" style="margin-top:10px;font-size:12px;padding:6px 16px;">Open →</a>
+      </div>
+    `;
+  }).join('');
+  renderPagination();
+}
+
+function renderPagination() {
+  const pages = Math.ceil(FILTERED.length / PER);
+  const el = document.getElementById('mp-pagination');
+  let html = '';
+  for (let i = 1; i <= pages; i++) {
+    html += `<button class="${i === PAGE ? 'active' : ''}" data-p="${i}">${i}</button>`;
+  }
+  el.innerHTML = html;
+  el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    PAGE = Number(b.dataset.p);
+    renderPage();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+}
+
+function applyFilters() {
+  const cat = document.getElementById('filter-cat').value;
+  const q = document.getElementById('filter-search').value.toLowerCase();
+  FILTERED = ALL.filter(it => {
+    if (cat && it.category !== cat) return false;
+    if (q && !(`${it.title} ${it.category}`).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  PAGE = 1;
+  renderPage();
+}
+
+(async function () {
+  try {
+    const res = await fetch('marketplace.json');
+    const data = await res.json();
+    ALL = data.items || [];
+    FILTERED = [...ALL];
+    renderStats();
+    renderPage();
+    document.getElementById('filter-cat').addEventListener('input', applyFilters);
+    document.getElementById('filter-search').addEventListener('input', applyFilters);
+  } catch (e) { console.error(e); }
+})();
+</script>
+</body>
+</html>
