@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "count": 25,
+    "updated": "2026-12-04",
+    "currency": "USD",
+    "note": "Ecological problem projects funded via EURD eco-bonds. Loss figures are order-of-magnitude estimates from open sources."
+  },
+  "projects": {
+    "aral-sea": {
+      "title": "Aral Sea Desiccation — Central Asia",
+      "country": "Kazakhstan/Uzbekistan", "region": "Central Asia", "lat": 45.0, "lon": 59.0, "status": "red",
+      "problem": "Lost 90% of volume due to irrigation diversion",
+      "loss_usd": 10000000000,
+      "solution": "Drip irrigation conversion + dam restoration",
+      "source": "World Bank, Sentinel-2"
+    },
+    "norilsk-so2": {
+      "title": "Norilsk Nickel SO₂ Emissions — Russia",
+      "country": "Russia", "region": "Europe/Asia", "lat": 69.36, "lon": 88.13, "status": "red",
+      "problem": "World's largest SO₂ emitter; 5.9M acres dead forest",
+      "loss_usd": 5000000000,
+      "solution": "Sulfur capture and processing",
+      "source": "NASA/Environment Canada, Inside Climate News"
+    },
+    "agbogbloshie-ewaste": {
+      "title": "Agbogbloshie E-Waste — Ghana",
+      "country": "Ghana", "region": "Africa", "lat": 5.55, "lon": -0.23, "status": "red",
+      "problem": "Highest dioxin levels in chicken eggs; open burning",
+      "loss_usd": 200000000,
+      "solution": "Formal recycling facility + soil remediation",
+      "source": "IPEN/Arnika"
+    },
+    "bien-hoa-dioxin": {
+      "title": "Bien Hoa Dioxin Contamination — Vietnam",
+      "country": "Vietnam", "region": "Asia", "lat": 10.95, "lon": 106.82, "status": "red",
+      "problem": "Agent Orange legacy; dioxin in blood and food",
+      "loss_usd": 500000000,
+      "solution": "Thermal desorption + health monitoring",
+      "source": "IPEN/Arnika, USAID"
+    },
+    "3m-pfas-antwerp": {
+      "title": "3M PFAS Contamination — Belgium",
+      "country": "Belgium", "region": "Europe", "lat": 51.22, "lon": 4.40, "status": "red",
+      "problem": "PFAS in air, groundwater, farms; residents' blood contaminated",
+      "loss_usd": 500000000,
+      "solution": "PFAS filtration + soil remediation",
+      "source": "IPEN/Arnika"
+    },
+    "bełchatów-co2": {
+      "title": "Bełchatów Power Station — Poland",
+      "country": "Poland", "region": "Europe", "lat": 51.27, "lon": 19.47, "status": "red",
+      "problem": "Largest thermal plant in Europe; 27.36 Mt CO₂/yr; top EU ETS emitter",
+      "loss_usd": 5000000000,
+      "solution": "Accelerated retirement + FGD upgrade",
+      "source": "Climate TRACE, GEM"
+    },
+    "huaneng-coal": {
+      "title": "Huaneng Coal Fleet — China",
+      "country": "China", "region": "Asia", "lat": 39.9, "lon": 116.4, "status": "red",
+      "problem": "75.8 GW operating + 35.1 GW in development",
+      "loss_usd": 20000000000,
+      "solution": "Advanced flue gas treatment + retirement",
+      "source": "GEM, Ember"
+    },
+    "ntpc-india": {
+      "title": "NTPC Coal Fleet — India",
+      "country": "India", "region": "Asia", "lat": 28.6, "lon": 77.2, "status": "red",
+      "problem": "62.9 GW operating + 23.3 GW in development; high PM2.5 exposure",
+      "loss_usd": 15000000000,
+      "solution": "FGD installation",
+      "source": "GEM, Ember"
+    },
+    "eskom-coal": {
+      "title": "Eskom Coal Fleet — South Africa",
+      "country": "South Africa", "region": "Africa", "lat": -26.2, "lon": 28.0, "status": "red",
+      "problem": "44.5 GW aging coal; major SO₂/PM emitter",
+      "loss_usd": 8000000000,
+      "solution": "Retire old units + FGD retrofit",
+      "source": "GEM"
+    },
+    "ekibastuz-gres": {
+      "title": "Ekibastuz GRES-1 — Kazakhstan",
+      "country": "Kazakhstan", "region": "Central Asia", "lat": 51.87, "lon": 75.30, "status": "red",
+      "problem": "High-ash coal; CO exceedances; ash fallout",
+      "loss_usd": 500000000,
+      "solution": "Gas-phase purification + ash collection upgrade",
+      "source": "Ekibastuz GRES-1 Environmental Report 2025"
+    },
+    "bishkek-tec": {
+      "title": "Bishkek TEC — Kyrgyzstan",
+      "country": "Kyrgyzstan", "region": "Central Asia", "lat": 42.87, "lon": 74.59, "status": "red",
+      "problem": "Coal dependence in winter; 6 of 14 regulatory orders pending",
+      "loss_usd": 200000000,
+      "solution": "Scrubber/ESP upgrade + compliance",
+      "source": "Ministry of Natural Resources KG"
+    },
+    "turkmenistan-gas": {
+      "title": "Turkmenistan Gas Power — National",
+      "country": "Turkmenistan", "region": "Central Asia", "lat": 37.95, "lon": 58.38, "status": "red",
+      "problem": "Inefficient Soviet-era gas plants; high methane leakage",
+      "loss_usd": 1000000000,
+      "solution": "CCGT upgrade + methane LDAR",
+      "source": "GEM, Climate TRACE"
+    },
+    "navoiy-smelter": {
+      "title": "Navoiy Mining & Metallurgy — Uzbekistan",
+      "country": "Uzbekistan", "region": "Central Asia", "lat": 40.08, "lon": 65.38, "status": "red",
+      "problem": "SO₂ emissions, dust, tailings contamination",
+      "loss_usd": 350000000,
+      "solution": "SO₂ scrubbers + tailings containment",
+      "source": "UNECE, Sentinel-5P"
+    },
+    "balkhash-copper": {
+      "title": "Balkhash Copper Smelter — Kazakhstan",
+      "country": "Kazakhstan", "region": "Central Asia", "lat": 46.84, "lon": 74.99, "status": "red",
+      "problem": "SO₂ emissions, heavy metals in soil",
+      "loss_usd": 500000000,
+      "solution": "Sulfuric acid plant + soil remediation",
+      "source": "EITI Kazakhstan, Sentinel-5P"
+    },
+    "talco-aluminium": {
+      "title": "TALCO Aluminium Smelter — Tajikistan",
+      "country": "Tajikistan", "region": "Central Asia", "lat": 37.85, "lon": 68.78, "status": "red",
+      "problem": "HF and SO₂ emissions; fluoride contamination",
+      "loss_usd": 200000000,
+      "solution": "Dry scrubbers + fluoride soil remediation",
+      "source": "UNECE, Sentinel-5P"
+    },
+    "kumtor-gold": {
+      "title": "Kumtor Gold Mine — Kyrgyzstan",
+      "country": "Kyrgyzstan", "region": "Central Asia", "lat": 41.87, "lon": 78.18, "status": "red",
+      "problem": "Cyanide risk; glacier retreat impact",
+      "loss_usd": 250000000,
+      "solution": "Tailings dam monitoring + cyanide destruction",
+      "source": "UNECE, Sentinel-1"
+    },
+    "chimkent-phosphorus": {
+      "title": "Chimkent Phosphorus Plant — Kazakhstan",
+      "country": "Kazakhstan", "region": "Central Asia", "lat": 42.32, "lon": 69.59, "status": "red",
+      "problem": "Phosphogypsum stacks; fluoride emissions",
+      "loss_usd": 300000000,
+      "solution": "Stack capping + phosphogypsum recycling",
+      "source": "EITI Kazakhstan, Sentinel-2"
+    },
+    "global-pops": {
+      "title": "POPs Contaminated Sites — Global",
+      "country": "Global", "region": "Global", "lat": 0.0, "lon": 0.0, "status": "red",
+      "problem": "70+ mapped sites; tens of thousands estimated globally",
+      "loss_usd": 50000000000,
+      "solution": "Global remediation fund",
+      "source": "IPEN/Arnika"
+    },
+    "tailings-dams": {
+      "title": "Mining Tailings Dams — Global Risk",
+      "country": "Global", "region": "Global", "lat": 0.0, "lon": 0.0, "status": "red",
+      "problem": "Recurrent catastrophic failures; weak enforcement",
+      "loss_usd": 30000000000,
+      "solution": "Independent dam monitoring + dry stack tailings",
+      "source": "Scilit review"
+    },
+    "sweden-norway-grid": {
+      "title": "Sweden & Norway Low-Carbon Grid — Positive",
+      "country": "Sweden/Norway", "region": "Europe", "lat": 59.9, "lon": 10.7, "status": "green",
+      "problem": "N/A — carbon intensity 27 gCO₂/kWh",
+      "loss_usd": 0,
+      "solution": "Replicate model in other regions",
+      "source": "Ember"
+    },
+    "france-nuclear": {
+      "title": "France Nuclear Fleet — Positive",
+      "country": "France", "region": "Europe", "lat": 48.9, "lon": 2.3, "status": "green",
+      "problem": "N/A — carbon intensity 30 gCO₂/kWh",
+      "loss_usd": 0,
+      "solution": "Maintain + extend fleet",
+      "source": "Ember"
+    },
+    "nurek-hpp": {
+      "title": "Nurek Hydropower Plant — Positive",
+      "country": "Tajikistan", "region": "Central Asia", "lat": 38.37, "lon": 69.35, "status": "green",
+      "problem": "N/A — 69 Mt CO₂e reduced via rehabilitation",
+      "loss_usd": 0,
+      "solution": "Complete rehabilitation of 9 units",
+      "source": "World Bank P173804"
+    },
+    "syrdarya-2": {
+      "title": "Syrdarya 2 CCGT — Positive",
+      "country": "Uzbekistan", "region": "Central Asia", "lat": 40.85, "lon": 68.66, "status": "green",
+      "problem": "N/A — efficient CCGT; EIRR 9.3%",
+      "loss_usd": 0,
+      "solution": "Replicate CCGT model",
+      "source": "World Bank P174323"
+    },
+    "kyrgyzstan-hydro": {
+      "title": "Kyrgyzstan Hydro Fleet — Positive",
+      "country": "Kyrgyzstan", "region": "Central Asia", "lat": 42.9, "lon": 74.6, "status": "green",
+      "problem": "N/A — hydro-dominated grid",
+      "loss_usd": 0,
+      "solution": "Expand hydro + regional trade",
+      "source": "Ember, World Bank"
+    }
+  }
+}
