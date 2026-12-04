@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EURD Token — Contract, Supply, Where to Buy</title>
+<link rel="icon" href="eurd-logo.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="gold">EURD — Euro Digital</span>
+    <span class="cyan">BSC · BEP-20</span>
+    <span class="green">Audit in progress</span>
+    <span class="gold">30+ fintech partners</span>
+  </div>
+</div>
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="green">Eco-bonds · Carbon credits · Certificates</span>
+    <span class="cyan">100+ marketplace items</span>
+    <span class="red">Claimed vs Actual</span>
+  </div>
+</div>
+
+<header>
+  <div class="logo"><img src="eurd-logo.png" alt="EURD"> EURD · Euro Digital</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="token.html" class="active">Token</a>
+    <a href="eco.html">Eco</a>
+    <a href="eco-projects.html">Projects</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="treasury.html">Treasury</a>
+    <a href="methodology.html">Methodology</a>
+    <a href="rwa.html">RWA</a>
+  </nav>
+</header>
+
+<main>
+  <h1>EURD Token</h1>
+  <div class="audit-banner">Audit in progress — information will be added later</div>
+
+  <div class="detail-block gold">
+    <h3>Contract</h3>
+    <p><code>0xacea0e847f8b01992e5b7b2e9b8d1e41c34c0610</code></p>
+    <p><a href="https://bscscan.com/token/0xacea0e847f8b01992e5b7b2e9b8d1e41c34c0610" target="_blank" rel="noopener" class="btn-secondary">View on BscScan →</a></p>
+  </div>
+
+  <div class="detail-block cyan">
+    <h3>Token details</h3>
+    <table>
+      <tbody>
+        <tr><td><strong>Name</strong></td><td>EURD (Euro Digital)</td></tr>
+        <tr><td><strong>Symbol</strong></td><td>EURD</td></tr>
+        <tr><td><strong>Network</strong></td><td>BNB Smart Chain (BEP-20)</td></tr>
+        <tr><td><strong>Max total supply</strong></td><td>1,000,000,000,000 EURD</td></tr>
+        <tr><td><strong>Decimals</strong></td><td>18</td></tr>
+        <tr><td><strong>Use</strong></td><td>Ecological bonds, carbon credits, certificates</td></tr>
+        <tr><td><strong>Audit</strong></td><td>In progress</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Where to Buy / Swap EURD</h2>
+  <div class="detail-block green">
+    <table>
+      <thead><tr><th>Platform</th><th>Type</th><th>Link</th></tr></thead>
+      <tbody>
+        <tr><td>PancakeSwap</td><td>DEX (BSC)</td><td><a href="https://pancakeswap.finance" target="_blank" rel="noopener">Swap →</a></td></tr>
+        <tr><td>Binance Web3</td><td>Wallet / on-ramp</td><td><a href="https://app.binance.com/uni-qr/web3-token-details?tokenCA=0xacea0e847f8b01992e5b7b2e9b8d1e41c34c0610&binanceChainId=56&chain=bsc" target="_blank" rel="noopener">Open →</a></td></tr>
+        <tr><td>OKX Web3</td><td>Wallet / on-ramp</td><td><a href="https://web3.okx.com/ul/3rIRX2v" target="_blank" rel="noopener">Open →</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Fiat On-Ramp & Off-Ramp (30+ partners)</h2>
+  <p>Buy EURD with SEPA, SWIFT, or card. All links are official.</p>
+  <div class="detail-block cyan">
+    <table id="fintech-table">
+      <thead><tr><th>Partner</th><th>Type</th><th>Link</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <p>Contact: <a href="mailto:ecologyoilgaz@gmail.com">ecologyoilgaz@gmail.com</a> ·
+    <a href="token.html">Token</a> ·
+    <a href="marketplace.html">Marketplace</a> ·
+    <a href="treasury.html">Treasury (BSC)</a> ·
+    <a href="methodology.html">Methodology</a>
+  </p>
+  <p style="margin-top:8px;">EURD contract: <code>0xacea0e847f8b01992e5b7b2e9b8d1e41c34c0610</code></p>
+</footer>
+
+<script>
+(async function () {
+  try {
+    const res = await fetch('partners.json');
+    const data = await res.json();
+    const tbody = document.querySelector('#fintech-table tbody');
+    tbody.innerHTML = (data.partners || []).map(p => `
+      <tr>
+        <td><strong>${p.name}</strong></td>
+        <td>${p.type}</td>
+        <td><a href="${p.url}" target="_blank" rel="noopener">Visit →</a></td>
+      </tr>
+    `).join('');
+  } catch (e) {
+    console.error('Partners load failed', e);
+  }
+})();
+</script>
+</body>
+</html>
