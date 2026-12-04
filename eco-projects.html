@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eco-Projects & Losses — EURD</title>
+<link rel="icon" href="eurd-logo.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="red">$131B+ digitized losses</span>
+    <span class="cyan">25 projects on-chain</span>
+    <span class="green">Claimed vs Actual</span>
+  </div>
+</div>
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="gold">Aral Sea · Norilsk · Ghana e-waste · PFAS</span>
+    <span class="green">Satellite verified</span>
+    <span class="cyan">Fund via EURD eco-bonds</span>
+  </div>
+</div>
+
+<header>
+  <div class="logo"><img src="eurd-logo.png" alt="EURD"> EURD · Euro Digital</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="token.html">Token</a>
+    <a href="eco.html">Eco</a>
+    <a href="eco-projects.html" class="active">Projects</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="treasury.html">Treasury</a>
+    <a href="methodology.html">Methodology</a>
+    <a href="rwa.html">RWA</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Eco-Projects & Losses</h1>
+  <p style="max-width:860px;">Each project is a specific ecological problem with a measured loss in USD. Every project can be funded via an EURD eco-bond.</p>
+
+  <div class="stats">
+    <div class="stat"><span class="num" id="proj-count">0</span><span class="label">Projects</span></div>
+    <div class="stat"><span class="num" id="proj-loss" style="color:var(--neon-red)">$0</span><span class="label">Total loss</span></div>
+    <div class="stat"><span class="num" id="proj-green" style="color:var(--neon-green)">0</span><span class="label">Positive examples</span></div>
+  </div>
+
+  <div class="filters">
+    <select id="filter-status">
+      <option value="">All statuses</option>
+      <option value="red">🔴 Gap confirmed</option>
+      <option value="green">🟢 Positive example</option>
+    </select>
+    <select id="filter-region">
+      <option value="">All regions</option>
+      <option>Africa</option>
+      <option>Asia</option>
+      <option>Central Asia</option>
+      <option>Europe</option>
+      <option>Europe/Asia</option>
+      <option>North America</option>
+      <option>South America</option>
+      <option>Oceania</option>
+      <option>Middle East</option>
+      <option>Global</option>
+    </select>
+    <input id="filter-search" type="search" placeholder="Search project, country...">
+  </div>
+
+  <section id="projects" class="grid"></section>
+</main>
+
+<footer>
+  <p>Contact: <a href="mailto:ecologyoilgaz@gmail.com">ecologyoilgaz@gmail.com</a> ·
+    <a href="token.html">Token</a> ·
+    <a href="marketplace.html">Marketplace</a> ·
+    <a href="treasury.html">Treasury (BSC)</a> ·
+    <a href="methodology.html">Methodology</a>
+  </p>
+</footer>
+
+<script>
+let ALL = [];
+function fmt(n) {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n || 0);
+}
+function render(list) {
+  const el = document.getElementById('projects');
+  el.innerHTML = list.map(p => {
+    const cls = p.status === 'green' ? 'green' : 'red';
+    return `
+      <div class="card ${cls}">
+        <div class="card-title">${p.title}</div>
+        <div class="card-meta">${p.problem}</div>
+        <div class="card-loss" style="${p.status === 'green' ? 'color:var(--neon-green)' : ''}">Loss: ${fmt(p.loss_usd)}</div>
+        <div class="card-meta" style="margin-top:8px;"><strong>Solution:</strong> ${p.solution}</div>
+        <div class="card-country">${p.country} · ${p.region}</div>
+      </div>
+    `;
+  }).join('');
+}
+function updateStats(list) {
+  document.getElementById('proj-count').textContent = list.length;
+  document.getElementById('proj-loss').textContent = fmt(list.reduce((s, p) => s + (p.loss_usd || 0), 0));
+  document.getElementById('proj-green').textContent = list.filter(p => p.status === 'green').length;
+}
+function applyFilters() {
+  const st = document.getElementById('filter-status').value;
+  const rg = document.getElementById('filter-region').value;
+  const q = document.getElementById('filter-search').value.toLowerCase();
+  const list = ALL.filter(p => {
+    if (st && p.status !== st) return false;
+    if (rg && p.region !== rg) return false;
+    if (q && !(`${p.title} ${p.country} ${p.problem}`).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  render(list);
+  updateStats(list);
+}
+(async function () {
+  try {
+    const res = await fetch('eco-projects.json');
+    const data = await res.json();
+    ALL = Object.values(data.projects || {});
+    render(ALL);
+    updateStats(ALL);
+    ['filter-status', 'filter-region', 'filter-search'].forEach(id => {
+      document.getElementById(id).addEventListener('input', applyFilters);
+    });
+  } catch (e) { console.error(e); }
+})();
+</script>
+</body>
+</html>
