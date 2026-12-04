@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whitepaper — EURD</title>
+<link rel="icon" href="eurd-logo.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .wp-body { max-width: 980px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 44px; }
+  .wp-body h2 { color: var(--neon-cyan); margin-top: 40px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .wp-body h3 { color: var(--neon-green); margin-top: 24px; }
+  .wp-body p { color: #C0C8F0; margin-bottom: 12px; line-height: 1.7; }
+  .wp-body ul, .wp-body ol { margin-left: 22px; color: #C0C8F0; margin-bottom: 16px; }
+  .wp-body li { margin-bottom: 8px; line-height: 1.6; }
+  .wp-body table { margin: 20px 0; }
+  .disclaimer { background: rgba(255,77,109,0.08); border-left: 4px solid var(--neon-red); padding: 18px 22px; border-radius: 8px; margin: 30px 0; font-size: 14px; }
+  .disclaimer strong { color: var(--neon-red); }
+  @media(max-width: 720px) { .wp-body { padding: 22px; } }
+</style>
+</head>
+<body>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="gold">EURD Whitepaper</span>
+    <span class="cyan">BEP-20 · BNB Smart Chain</span>
+    <span class="green">RWA eco-bonds</span>
+  </div>
+</div>
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="red">Not an investment</span>
+    <span class="green">Proof of impact</span>
+    <span class="cyan">Audit in progress</span>
+  </div>
+</div>
+
+<header>
+  <div class="logo"><img src="eurd-logo.png" alt="EURD"> EURD · Euro Digital</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="token.html">Token</a>
+    <a href="eco.html">Eco</a>
+    <a href="eco-projects.html">Projects</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="treasury.html">Treasury</a>
+    <a href="methodology.html">Methodology</a>
+    <a href="rwa.html">RWA</a>
+  </nav>
+</header>
+
+<main>
+  <h1>EURD Whitepaper</h1>
+  <p style="color:var(--muted);">Version 1.0 · December 2026 · Status: draft (audit in progress)</p>
+
+  <article class="wp-body">
+    <h2>1. Abstract</h2>
+    <p>EURD (Euro Digital) is a BEP-20 token on BNB Smart Chain designed to fund ecological solutions through Real-World Asset (RWA) bonds. Each bond is tied to a specific ecological problem — with a measured loss in USD — and to a satellite-verified solution. EURD is not an investment product; it is a receipt of impact.</p>
+
+    <h2>2. Problem</h2>
+    <p>Most ecological data is fragmented, unverified, or hidden. Companies and governments claim compliance; independent measurements often show the opposite. Without a transparent link between funding and verified outcome, capital does not reach the places where it matters.</p>
+
+    <h2>3. Solution</h2>
+    <p>EURD provides:</p>
+    <ul>
+      <li><strong>Digitized losses in USD</strong> — every ecological problem is quantified with an order-of-magnitude estimate and a data-quality tag (🟢 reported / 🟡 modelled / ⚫ estimated).</li>
+      <li><strong>Eco-bonds</strong> — RWA receipts that fund specific projects (Aral Sea, Norilsk SO₂, Ghana e-waste, PFAS, etc.).</li>
+      <li><strong>Satellite verification</strong> — impact is checked against Sentinel-1/2/5P, VIIRS, TROPOMI.</li>
+      <li><strong>Public treasury</strong> — <code>0xf32c61c66a553f4bed8ccdee3d2418ae64154eb1</code>, with on-chain route for every contribution.</li>
+    </ul>
+
+    <h2>4. Token details</h2>
+    <table>
+      <tbody>
+        <tr><td><strong>Name</strong></td><td>EURD (Euro Digital)</td></tr>
+        <tr><td><strong>Symbol</strong></td><td>EURD</td></tr>
+        <tr><td><strong>Network</strong></td><td>BNB Smart Chain (BEP-20)</td></tr>
+        <tr><td><strong>Contract</strong></td><td><code>0xacea0e847f8b01992e5b7b2e9b8d1e41c34c0610</code></td></tr>
+        <tr><td><strong>Max total supply</strong></td><td>1,000,000,000,000 EURD</td></tr>
+        <tr><td><strong>Decimals</strong></td><td>18</td></tr>
+        <tr><td><strong>Audit</strong></td><td>In progress</td></tr>
+        <tr><td><strong>Treasury</strong></td><td><code>0xf32c61c66a553f4bed8ccdee3d2418ae64154eb1</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. RWA eco-bonds</h2>
+    <p>Each eco-bond has:</p>
+    <ul>
+      <li><strong>Project ID</strong> — unique identifier (e.g., <code>bond-aral-01</code>).</li>
+      <li><strong>Price in EURD</strong> — the amount required to fund one unit.</li>
+      <li><strong>Term</strong> — 1 to 5 years, depending on the project.</li>
+      <li><strong>Yield</strong> — expressed as a percentage, but <strong>not guaranteed</strong>; it is an estimate of project return, not a financial yield.</li>
+      <li><strong>Status</strong> — 🟡 Raising / 🟢 Impact verified / 🔴 Defaulted.</li>
+    </ul>
+    <p>Bonds are minted as on-chain receipts after a confirmed contribution with a memo (<code>MEMO: bond-aral-01</code>). The receipt is permanent and trackable on BscScan.</p>
+
+    <h2>6. Allocation of funds</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Share</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Verification</td><td>70%</td><td>Satellite data, legal review, audits, project delivery</td></tr>
+        <tr><td>Infrastructure</td><td>20%</td><td>Hosting, tooling, development, on-chain operations</td></tr>
+        <tr><td>Administration</td><td>10%</td><td>Capped operational costs</td></tr>
+      </tbody>
+    </table>
+
+    <h2>7. Governance</h2>
+    <p>EURD is currently governed by the founding team, with plans to transition to a multisig + community model after the audit. Key decisions (new bonds, treasury allocation, methodology updates) will be published in advance.</p>
+
+    <h2>8. Audit</h2>
+    <p>The contract audit is in progress. Results and auditor details will be published on this page and in the <a href="methodology.html">Methodology</a>. Until the audit is complete, users should treat the contract as unaudited and act accordingly.</p>
+
+    <h2>9. Risks</h2>
+    <ul>
+      <li><strong>Contract risk</strong> — unaudited smart contract; potential vulnerabilities.</li>
+      <li><strong>Liquidity risk</strong> — low initial liquidity; price may be volatile.</li>
+      <li><strong>Project risk</strong> — ecological projects may not achieve their targets; yield estimates are not guarantees.</li>
+      <li><strong>Regulatory risk</strong> — treatment of RWA tokens varies by jurisdiction.</li>
+      <li><strong>Data risk</strong> — some losses are modelled or estimated, not measured.</li>
+    </ul>
+
+    <h2>10. Disclaimer</h2>
+    <div class="disclaimer">
+      <strong>EURD is not an investment.</strong> Eco-bonds are proof of impact, not equity, not a security, and not a deposit. Nothing on this site constitutes financial advice. Counters on the site are illustrative; see <a href="methodology.html">Methodology</a>. Always do your own research.
+    </div>
+
+    <h2>11. Links</h2>
+    <ul>
+      <li><a href="https://bscscan.com/token/0xacea0e847f8b01992e5b7b2e9b8d1e41c34c0610" target="_blank" rel="noopener">BscScan — token</a></li>
+      <li><a href="https://bscscan.com/address/0xf32c61c66a553f4bed8ccdee3d2418ae64154eb1" target="_blank" rel="noopener">BscScan — treasury</a></li>
+      <li><a href="https://pancakeswap.finance" target="_blank" rel="noopener">PancakeSwap</a></li>
+      <li><a href="https://app.binance.com/uni-qr/web3-token-details?tokenCA=0xacea0e847f8b01992e5b7b2e9b8d1e41c34c0610&binanceChainId=56&chain=bsc" target="_blank" rel="noopener">Binance Web3</a></li>
+      <li><a href="https://web3.okx.com/ul/3rIRX2v" target="_blank" rel="noopener">OKX Web3</a></li>
+    </ul>
+
+    <p style="margin-top:30px;font-size:13px;color:var(--muted);">Version 1.0 · December 2026 · Draft · Audit in progress</p>
+  </article>
+</main>
+
+<footer>
+  <p>Contact: <a href="mailto:ecologyoilgaz@gmail.com">ecologyoilgaz@gmail.com</a> ·
+    <a href="token.html">Token</a> ·
+    <a href="marketplace.html">Marketplace</a> ·
+    <a href="treasury.html">Treasury (BSC)</a> ·
+    <a href="methodology.html">Methodology</a>
+  </p>
+</footer>
+</body>
+</html>
