@@ -1,158 +1,278 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EURD — Euro Digital for Ecological Bonds</title>
-<meta name="description" content="EURD: Euro Digital token on BNB Smart Chain. Funding ecological bonds and real-world solutions. Claimed vs actual, verified via satellite data.">
-<link rel="icon" href="eurd-logo.png" type="image/png">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+:root {
+    --bg: #0a0e27;
+    --neon: #00f0ff;
+    --neon-pink: #ff00e5;
+    --neon-gold: #ffd700;
+    --text: #e0e6ff;
+    --muted: #8a94c8;
+    --border: #1e2350;
+    --green: #2ecc40;
+    --card-bg: rgba(26, 30, 65, 0.4);
+    --header-bg: rgba(10, 14, 39, 0.8);
+    --marquee-bg: rgba(0, 240, 255, 0.05);
+    --shadow: rgba(0, 240, 255, 0.15);
+}
 
-<!-- TICKER 1: price / news / eco -->
-<div class="ticker-wrap">
-  <div class="ticker">
-    <span class="gold">EURD / USDT — live on PancakeSwap</span>
-    <span class="cyan">BSC · BEP-20 · 1,000,000,000,000 supply</span>
-    <span class="green">Eco-bonds: Aral Sea · Norilsk · Ghana e-waste · PFAS</span>
-    <span class="gold">SEPA · SWIFT · Cards — 30+ fintech partners</span>
-    <span class="cyan">Audit in progress</span>
-    <span class="red">Claimed vs Actual — no source, no publication</span>
-  </div>
-</div>
+body.light-theme {
+    --bg: #f0f4ff;
+    --neon: #0066cc;
+    --neon-pink: #cc0066;
+    --neon-gold: #b8860b;
+    --text: #1a1e2e;
+    --muted: #4a5578;
+    --border: #c0c8e0;
+    --green: #1e7a2e;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --header-bg: rgba(240, 244, 255, 0.9);
+    --marquee-bg: rgba(0, 102, 204, 0.05);
+    --shadow: rgba(0, 102, 204, 0.15);
+}
 
-<!-- TICKER 2: eco metrics -->
-<div class="ticker-wrap">
-  <div class="ticker">
-    <span class="green">$131B+ ecological damage digitized</span>
-    <span class="cyan">25 eco-projects on-chain</span>
-    <span class="gold">100+ marketplace items</span>
-    <span class="green">Aral Sea — $10B loss</span>
-    <span class="cyan">Norilsk SO₂ — $5B loss</span>
-    <span class="red">POPs sites — $50B loss</span>
-  </div>
-</div>
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-<header>
-  <div class="logo"><img src="eurd-logo.png" alt="EURD"> EURD · Euro Digital</div>
-  <nav>
-    <a href="index.html" class="active">Home</a>
-    <a href="token.html">Token</a>
-    <a href="eco.html">Eco</a>
-    <a href="eco-projects.html">Projects</a>
-    <a href="marketplace.html">Marketplace</a>
-    <a href="treasury.html">Treasury</a>
-    <a href="methodology.html">Methodology</a>
-    <a href="rwa.html">RWA</a>
-  </nav>
-</header>
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background 0.4s, color 0.4s;
+}
 
-<main>
-  <section class="hero">
-    <h1>EURD: <span class="gold">Euro Digital</span> for <span class="green">Ecological Bonds</span></h1>
-    <p>On-chain funding for real ecological solutions. Every bond is priced in EURD, every project has a measured loss, every claim is verified. No source — no publication.</p>
-    <a href="marketplace.html" class="btn-primary">Explore Marketplace →</a>
-    <a href="token.html" class="btn-secondary">Buy EURD →</a>
-  </section>
+/* Бегущие строки */
+.marquee-top, .marquee-bottom {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    background: var(--marquee-bg);
+    border-bottom: 1px solid var(--neon);
+    padding: 8px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--neon);
+    transition: background 0.4s, border-color 0.4s;
+}
+.marquee-bottom {
+    border-top: 1px solid var(--neon-pink);
+    border-bottom: none;
+    color: var(--neon-pink);
+    background: rgba(255, 0, 229, 0.05);
+}
+.marquee-content {
+    display: inline-block;
+    animation: scroll 25s linear infinite;
+}
+.marquee-content.reverse {
+    animation: scroll-reverse 25s linear infinite;
+}
+.marquee-content span {
+    margin: 0 30px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+@keyframes scroll-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
 
-  <div class="audit-banner">Audit in progress — information will be added later</div>
+/* Шапка */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: background 0.4s, border-color 0.4s;
+}
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.neon-text {
+    color: var(--neon);
+    text-shadow: 0 0 10px var(--neon), 0 0 20px var(--neon);
+}
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+nav a:hover, nav a.active {
+    color: var(--neon);
+    text-shadow: 0 0 8px var(--neon);
+}
 
-  <section class="stats">
-    <div class="stat live"><span class="num" id="stat-visits">0</span><span class="label">Visits</span></div>
-    <div class="stat live"><span class="num" id="stat-bonds">€0</span><span class="label">Eco-bonds allocated</span></div>
-    <div class="stat live"><span class="num" id="stat-partners">0</span><span class="label">Fintech partners</span></div>
-  </section>
+/* Кнопка день/ночь */
+.theme-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.theme-btn:hover {
+    border-color: var(--neon);
+    box-shadow: 0 0 10px var(--shadow);
+    transform: scale(1.1);
+}
 
-  <h2>Featured Eco-Bonds</h2>
-  <div class="detail-block gold">
-    <p>Each bond funds a specific ecological project. Returns are transparent, on-chain, and tied to verified outcomes.</p>
-    <a href="marketplace.html" class="btn-primary">View all eco-bonds →</a>
-  </div>
+/* Главный экран */
+.hero {
+    text-align: center;
+    padding: 100px 20px 60px;
+    position: relative;
+    min-height: 60vh;
+}
+.hero h1 {
+    font-size: 64px;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+}
+.subtitle {
+    color: var(--muted);
+    font-size: 18px;
+    margin-bottom: 40px;
+}
 
-  <section id="featured-bonds" class="grid"></section>
+/* Летающие предметы */
+.floating-items {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+.float-item {
+    position: absolute;
+    top: 50%;
+    font-size: 40px;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.3;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-40px) rotate(15deg); }
+}
 
-  <h2>Ecological Problems We Digitize</h2>
-  <section id="featured-eco" class="grid"></section>
+/* Счетчики */
+.counter-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+}
+.counter-card {
+    background: var(--card-bg);
+    border: 1px solid var(--neon);
+    border-radius: 16px;
+    padding: 20px 30px;
+    min-width: 180px;
+    box-shadow: 0 0 20px var(--shadow);
+    transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.counter-val {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--neon);
+    text-shadow: 0 0 10px var(--neon);
+}
+.counter-lbl {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.counter-note {
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+}
 
-  <h2>Where to Buy EURD</h2>
-  <div class="detail-block cyan">
-    <table>
-      <thead><tr><th>Platform</th><th>Type</th><th>Link</th></tr></thead>
-      <tbody>
-        <tr><td>PancakeSwap</td><td>DEX (BSC)</td><td><a href="https://pancakeswap.finance" target="_blank" rel="noopener">Swap EURD →</a></td></tr>
-        <tr><td>Binance Web3</td><td>Wallet / on-ramp</td><td><a href="https://app.binance.com/uni-qr/web3-token-details?tokenCA=0xacea0e847f8b01992e5b7b2e9b8d1e41c34c0610&binanceChainId=56&chain=bsc" target="_blank" rel="noopener">Open in Binance →</a></td></tr>
-        <tr><td>OKX Web3</td><td>Wallet / on-ramp</td><td><a href="https://web3.okx.com/ul/3rIRX2v" target="_blank" rel="noopener">Open in OKX →</a></td></tr>
-      </tbody>
-    </table>
-  </div>
+/* Сетка карточек */
+.grid-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s, background 0.4s;
+}
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon);
+    box-shadow: 0 0 30px var(--shadow);
+}
+.card h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: var(--neon-gold);
+}
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
 
-  <h2>How It Works</h2>
-  <div class="detail-block green">
-    <ol style="margin-left:20px;">
-      <li><strong>Buy EURD</strong> — via PancakeSwap, Binance Web3, OKX Web3, or 30+ fintech partners (SEPA, SWIFT, cards).</li>
-      <li><strong>Pick an eco-bond</strong> — each bond funds a specific project (Aral Sea, Norilsk, e-waste, PFAS, etc.).</li>
-      <li><strong>Send to treasury</strong> — with memo <code>ID: bond-aral-01</code> to tag the project.</li>
-      <li><strong>Get on-chain receipt</strong> — your EURD bond is a proof of funding, trackable on BscScan.</li>
-      <li><strong>Satellite verification</strong> — when the project is verified, your bond is marked “Impact verified”.</li>
-    </ol>
-  </div>
+/* Кнопки */
+.btn-neon {
+    display: inline-block;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.btn-neon:hover {
+    background: var(--neon);
+    color: var(--bg);
+    box-shadow: 0 0 20px var(--neon);
+}
 
-  <section class="detail-block gold" style="text-align:center;">
-    <h2>Support Verification</h2>
-    <p style="max-width:620px;margin:0 auto 15px;">We accept EURD to cover satellite monitoring, legal review, and audits. Public treasury, on-chain route.</p>
-    <a href="treasury.html" class="btn-primary">View Treasury →</a>
-  </section>
-</main>
+footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+}
 
-<footer>
-  <p>Contact: <a href="mailto:ecologyoilgaz@gmail.com">ecologyoilgaz@gmail.com</a> ·
-    <a href="token.html">Token</a> ·
-    <a href="marketplace.html">Marketplace</a> ·
-    <a href="treasury.html">Treasury (BSC)</a> ·
-    <a href="methodology.html">Methodology</a>
-  </p>
-  <p style="margin-top:8px;">EURD contract: <code>0xacea0e847f8b01992e5b7b2e9b8d1e41c34c0610</code> · BNB Smart Chain · Audit in progress</p>
-</footer>
-
-<script src="counter.js"></script>
-<script>
-(async function () {
-  try {
-    const [mpRes, ecoRes] = await Promise.all([
-      fetch('marketplace.json').then(r => r.json()),
-      fetch('eco-projects.json').then(r => r.json())
-    ]);
-
-    const bonds = (mpRes.items || []).filter(i => i.category === 'Eco Bonds').slice(0, 6);
-    document.getElementById('featured-bonds').innerHTML = bonds.map(b => `
-      <div class="card gold">
-        <div class="card-title">${b.title}</div>
-        <div class="card-meta">Yield: <strong style="color:var(--neon-green)">${b.yield_pct}%</strong> · Term: ${b.term_months} months</div>
-        <div class="card-loss">${b.price_eurd} EURD</div>
-        <div class="card-country">Eco Bond</div>
-      </div>
-    `).join('');
-
-    const projects = Object.entries(ecoRes.projects || {})
-      .sort((a, b) => (b[1].loss_usd || 0) - (a[1].loss_usd || 0))
-      .slice(0, 6);
-    document.getElementById('featured-eco').innerHTML = projects.map(([id, p]) => {
-      const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(p.loss_usd || 0);
-      const cls = p.status === 'green' ? 'green' : 'red';
-      return `
-        <div class="card ${cls}">
-          <div class="card-title">${p.title}</div>
-          <div class="card-meta">${p.problem}</div>
-          <div class="card-loss" style="${p.status === 'green' ? 'color:var(--neon-green)' : ''}">Loss: ${usd}</div>
-          <div class="card-country">${p.country} · ${p.region}</div>
-        </div>
-      `;
-    }).join('');
-  } catch (e) {
-    console.error('Failed to load data', e);
-  }
-})();
-</script>
-</body>
-</html>
+/* Адаптив */
+@media (max-width: 800px) {
+    header { flex-wrap: wrap; gap: 10px; padding: 15px 20px; }
+    nav a { margin-left: 10px; font-size: 12px; }
+    .hero h1 { font-size: 36px; }
+}
